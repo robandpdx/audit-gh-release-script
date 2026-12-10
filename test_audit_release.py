@@ -30,7 +30,7 @@ class FakeClient:
         self.urls.append(url)
         if "/compare/" in url:
             yield {"commits": [commit("merge", 2, "Merge\nbody"), commit("single", 1, "single")]}
-            yield {"commits": [commit("merge2", 2, "another")]}
+            yield {"commits": [commit("merge2", 2, "")]}
         elif "/merge/pulls" in url:
             yield [pull(1), pull(2, "other")]
             yield [pull(3, merged=False)]
@@ -45,7 +45,7 @@ class AuditTests(unittest.TestCase):
         client = FakeClient()
         rows = list(audit.audit(client, "o/r", "v1", "v2", None, False))
         self.assertEqual([row["pr_number"] for row in rows], [1, 5])
-        self.assertEqual(rows[0]["commit_message"], "Merge\nbody")
+        self.assertEqual([row["commit_message"] for row in rows], ["Merge", ""])
         self.assertEqual(rows[0]["commit_sha"], "merge")
         self.assertEqual(rows[0]["source_branch"], "feature")
         self.assertEqual(rows[0]["target_branch"], "main")
@@ -55,6 +55,7 @@ class AuditTests(unittest.TestCase):
         client = FakeClient()
         rows = list(audit.audit(client, "o/r", "release/1", "release/2", "main", True))
         self.assertEqual([row["pr_number"] for row in rows], [1, 4, 5])
+        self.assertEqual(rows[1]["commit_message"], "single")
         self.assertIn("release%2F1...release%2F2", client.urls[0])
         rows = list(audit.audit(FakeClient(), "o/r", "v1", "v2", "other", False))
         self.assertEqual([row["pr_number"] for row in rows], [2])

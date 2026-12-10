@@ -2,8 +2,8 @@
 
 List pull requests associated with commits between two release tags. The script
 uses the GitHub REST API and emits CSV to standard output, including PR number,
-title, merge time, URL, commit SHA and full commit message, and source and target
-branch. Diagnostics go to standard error.
+title, merge time, URL, commit SHA, the first line of the commit message, and
+source and target branch. Diagnostics go to standard error.
 
 ## Requirements and authentication
 
@@ -43,9 +43,9 @@ another branch. Duplicate PRs appear once, with the first associated commit
 encountered. A PR can be associated with more than one commit; the reported SHA
 is that associated commit, not necessarily the PR's merge commit.
 
-The output is CSV with a header. Messages and titles containing commas, quotes,
-or newlines are CSV-quoted. A failure exits nonzero and may leave partial CSV
-output; check the exit status before using the file.
+The output is CSV with a header. Fields containing commas, quotes, or newlines
+are CSV-quoted. A failure exits nonzero and may leave partial CSV output; check
+the exit status before using the file.
 
 ## Pagination and rate limits
 

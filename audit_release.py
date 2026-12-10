@@ -176,7 +176,7 @@ def audit(client, repo, previous_tag, new_tag, branch, all_commits):
                         "merged_at": pr["merged_at"],
                         "html_url": pr["html_url"],
                         "commit_sha": sha,
-                        "commit_message": commit["commit"]["message"],
+                        "commit_message": next(iter(commit["commit"]["message"].splitlines()), ""),
                         "source_branch": pr["head"]["ref"],
                         "target_branch": pr["base"]["ref"],
                     }
